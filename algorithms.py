@@ -28,7 +28,6 @@ def fast_power_mod(base: int, exp: int, mod: int) -> int:
 
     if exp % 2 == 1:
         result = (result * base) % mod
-
     return result
 
 
@@ -66,7 +65,6 @@ def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
 
     for child in node["children"]:
         total += total_file_size(child, ext)
-
     return total
 
 
@@ -101,4 +99,13 @@ def find_first_at_least(sorted_data: list[int], target: int) -> int:
     Target Time Complexity: O(log n) | Target Space Complexity: O(1)
     """
     # TODO (Commit 5): Implement iteratively (eliminating tail recursion) in O(log n) time, O(1) space
-    
+    left = 0
+    right = len(sorted_data)
+
+    while left < right:
+        mid = (left + right) // 2
+        if sorted_data[mid] < target:
+            left = mid + 1
+        else:
+            right = mid
+    return left
